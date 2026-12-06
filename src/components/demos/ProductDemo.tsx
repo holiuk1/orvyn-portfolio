@@ -5,7 +5,7 @@ import { FleetDemo } from "./FleetDemo";
 import { InsightDemo } from "./InsightDemo";
 import { NexusDemo } from "./NexusDemo";
 
-const demos: Record<ProductSlug, () => React.JSX.Element> = {
+const demos: Partial<Record<ProductSlug, () => React.JSX.Element>> = {
   nexus: NexusDemo,
   fleetos: FleetDemo,
   insightiq: InsightDemo,
@@ -13,5 +13,5 @@ const demos: Record<ProductSlug, () => React.JSX.Element> = {
 
 export function ProductDemo({ slug }: { slug: ProductSlug }) {
   const Demo = demos[slug];
-  return <Demo />;
+  return Demo ? <Demo /> : null;
 }

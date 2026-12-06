@@ -11,6 +11,7 @@ SCENES = {
     "nexus": ["03-projects", "05-tasks-done", "07-reports"],
     "fleetos": ["02-vehicles", "04-map-route", "05-deliveries"],
     "insightiq": ["03-revenue", "05-departments", "06-alerts"],
+    "aurel": ["concierge-chat", "climate", "lighting"],
 }[slug]
 INTRO_S, SCENE_S, END_S = 5.0, 2.6, 2.6
 XF = [0.5, 0.4, 0.4, 0.5]  # crossfades between consecutive segments

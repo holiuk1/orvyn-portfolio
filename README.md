@@ -7,7 +7,7 @@ Marketing website for ORVYN, an independent software studio. Built with Next.js 
 ## Contents
 
 - Homepage: hero, positioning strip, interactive product concepts, expertise, approach, contact form
-- Product concept pages: `/products/nexus`, `/products/fleetos`, `/products/insightiq`
+- Product concept pages: `/products/nexus`, `/products/fleetos`, `/products/insightiq`, `/products/aurel` (AUREL has a video and screenshots instead of an in-page preview)
 - Legal placeholders: `/privacy`, `/impressum`
 - SEO: metadata, Open Graph / Twitter cards, generated OG image, `sitemap.xml`, `robots.txt`, canonical URLs, favicon
 - Contact API: `POST /api/contact` (Zod validation, rate limiting, spam traps, Resend delivery)
@@ -134,4 +134,4 @@ Any Node.js host that supports Next.js works the same way: `npm ci && npm run bu
 
 ## Content rules
 
-The product concepts (NEXUS, FLEETOS, INSIGHTIQ) are demonstrations built by ORVYN, not client projects. All names, companies and figures in the previews are illustrative sample data and are labelled as such. Do not add client logos, testimonials or case studies unless they are real and approved.
+The product concepts (NEXUS, FLEETOS, INSIGHTIQ, AUREL) are demonstrations built by ORVYN, not client projects. All names, companies and figures in the previews are illustrative sample data and are labelled as such. Do not add client logos, testimonials or case studies unless they are real and approved.

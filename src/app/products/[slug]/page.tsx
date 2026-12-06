@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProduct, products } from "@/content/products";
+import { getProduct, hasDemo, products } from "@/content/products";
 import { site } from "@/content/site";
 import { ProductDemo } from "@/components/demos/ProductDemo";
 import { Icon } from "@/components/ui/Icon";
@@ -15,7 +15,9 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/products/[slug]">): Promise<Metadata> {
   const product = getProduct((await params).slug);
   if (!product) return {};
   const title = `${product.name} — ${product.category}`;
@@ -27,16 +29,26 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
       title,
       description: product.description,
       url: `/products/${product.slug}`,
-      videos: [{ url: `${site.url}/videos/${product.slug}-showcase.mp4`, type: "video/mp4", width: 1920, height: 1080 }],
+      videos: [
+        {
+          url: `${site.url}/videos/${product.slug}-showcase.mp4`,
+          type: "video/mp4",
+          width: 1920,
+          height: 1080,
+        },
+      ],
     },
     twitter: { title, description: product.description },
   };
 }
 
-export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
+export default async function ProductPage({
+  params,
+}: PageProps<"/products/[slug]">) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
   const others = products.filter((p) => p.slug !== product.slug);
+  const demo = hasDemo(product.slug);
 
   return (
     <>
@@ -62,13 +74,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <Link href="/#contact" className="btn btn--primary">
               Discuss a similar platform <Icon name="arrowUpRight" />
             </Link>
-            <Link href="#preview" className="text-link">
-              Try the interface <Icon name="arrowDown" />
-            </Link>
+            {demo ? (
+              <Link href="#preview" className="text-link">
+                Try the interface <Icon name="arrowDown" />
+              </Link>
+            ) : null}
           </div>
           <p className={styles.note}>
-            {product.name} is a product concept designed and built by ORVYN to demonstrate our approach. It is not a
-            client project.
+            {product.name} is a product concept designed and built by ORVYN to
+            demonstrate our approach. It is not a client project.
           </p>
         </div>
       </section>
@@ -80,36 +94,62 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </h2>
           <ShowcaseVideo slug={product.slug} name={product.name} large />
           <p className={styles.disclaimer}>
-            Showcase of the {product.name} concept, recorded from the interactive preview · sample data.
+            Showcase of the {product.name} concept, recorded from the{" "}
+            {demo ? "interactive preview" : "demo app"} · sample data.
           </p>
         </div>
       </section>
 
-      <section id="preview" className={styles.preview} aria-labelledby="preview-title">
-        <div className="container">
-          <h2 id="preview-title" className="sr-only">
-            Interface preview
-          </h2>
-          <ProductDemo slug={product.slug} />
-          <p className={styles.disclaimer}>Interactive concept preview · all data is illustrative sample data.</p>
-        </div>
-      </section>
+      {demo ? (
+        <section
+          id="preview"
+          className={styles.preview}
+          aria-labelledby="preview-title"
+        >
+          <div className="container">
+            <h2 id="preview-title" className="sr-only">
+              Interface preview
+            </h2>
+            <ProductDemo slug={product.slug} />
+            <p className={styles.disclaimer}>
+              Interactive concept preview · all data is illustrative sample
+              data.
+            </p>
+          </div>
+        </section>
+      ) : null}
 
-      <section className="section section--white" aria-labelledby="features-title">
+      <section
+        className="section section--white"
+        aria-labelledby="features-title"
+      >
         <div className="container">
           <p className="eyebrow">Features</p>
           <h2 id="features-title" className={styles.h2}>
             What {product.name} covers
           </h2>
           <p className={styles.legend}>
-            <span className={styles.tag} data-preview="true">In the preview</span> try it above with sample data
-            <span className={styles.tag}>Concept</span> designed scope, not built in the preview
+            <span className={styles.tag} data-preview="true">
+              {demo ? "In the preview" : "In the demo app"}
+            </span>{" "}
+            {demo
+              ? "try it above with sample data"
+              : "works in the demo app with a simulated residence"}
+            <span className={styles.tag}>Concept</span> designed scope, not
+            built in the preview
           </p>
           <ul className={styles.features}>
             {product.features.map((f) => (
               <li key={f.title}>
-                <span className={styles.tag} data-preview={f.inPreview || undefined}>
-                  {f.inPreview ? "In the preview" : "Concept"}
+                <span
+                  className={styles.tag}
+                  data-preview={f.inPreview || undefined}
+                >
+                  {f.inPreview
+                    ? demo
+                      ? "In the preview"
+                      : "In the demo app"
+                    : "Concept"}
                 </span>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
@@ -117,8 +157,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             ))}
           </ul>
           <p className={styles.featureNote}>
-            {product.name} is not a commercial product. The preview runs in your browser with illustrative data and
-            no backend; a production version would be designed and built around your processes.
+            {demo
+              ? `${product.name} is not a commercial product. The preview runs in your browser with illustrative data and no backend; a production version would be designed and built around your processes.`
+              : `${product.name} is not a commercial product. Its demo app runs on a simulated residence with no real devices connected; device integrations are designed scope.`}
           </p>
         </div>
       </section>
@@ -133,7 +174,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             {product.screens.map((sc) => (
               <li key={sc.src}>
                 <figure>
-                  <Image src={sc.src} alt={sc.alt} width={1600} height={832} sizes="(max-width: 760px) 100vw, (max-width: 1240px) 50vw, 600px" />
+                  <Image
+                    src={sc.src}
+                    alt={sc.alt}
+                    width={1600}
+                    height={832}
+                    sizes="(max-width: 760px) 100vw, (max-width: 1240px) 50vw, 600px"
+                  />
                   <figcaption>{sc.caption}</figcaption>
                 </figure>
               </li>
@@ -142,7 +189,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </section>
 
-      <section className="section section--white" aria-labelledby="usecases-title">
+      <section
+        className="section section--white"
+        aria-labelledby="usecases-title"
+      >
         <div className={`container ${styles.twoCol}`}>
           <div>
             <p className="eyebrow">Use cases</p>
@@ -181,7 +231,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               Built to grow with you
             </h2>
             <p className="lead">
-              Capabilities a production version could add, depending on your processes and existing systems.
+              Capabilities a production version could add, depending on your
+              processes and existing systems.
             </p>
           </div>
           <ul className={styles.roadmap}>
@@ -199,7 +250,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <div className={`container ${styles.ctaInner}`}>
           <div>
             <h2 id="cta-title">Need a platform like {product.name}?</h2>
-            <p>We design and build custom software around your business — not the other way round.</p>
+            <p>
+              We design and build custom software around your business — not the
+              other way round.
+            </p>
           </div>
           <Link href="/#contact" className="btn btn--light">
             Start a project <Icon name="arrowUpRight" />
@@ -208,7 +262,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <div className={`container ${styles.others}`}>
           <span>More concepts:</span>
           {others.map((o) => (
-            <Link key={o.slug} href={`/products/${o.slug}`} className="text-link">
+            <Link
+              key={o.slug}
+              href={`/products/${o.slug}`}
+              className="text-link"
+            >
               {o.name} <Icon name="arrowRight" />
             </Link>
           ))}

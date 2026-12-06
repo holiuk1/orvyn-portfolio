@@ -4,14 +4,14 @@
  * demonstrations, not client case studies.
  */
 
-export type ProductSlug = "nexus" | "fleetos" | "insightiq";
+export type ProductSlug = "nexus" | "fleetos" | "insightiq" | "aurel";
 
 interface Item {
   title: string;
   text: string;
 }
 
-/** A concept capability. `inPreview`: it can be tried in the interactive preview (with sample data). */
+/** A capability. `inPreview`: it works in the product's demo (the interactive preview, or AUREL's demo app) with sample data. */
 interface Feature extends Item {
   inPreview: boolean;
 }
@@ -184,7 +184,58 @@ export const products: Product[] = [
       "Scheduled reports",
     ],
   },
+  {
+    slug: "aurel",
+    index: "04",
+    name: "AUREL",
+    category: "Luxury Smart Home Platform",
+    shortCategory: "Smart home",
+    tagline: "The house understands you.",
+    description:
+      "A quiet-luxury control app for a private residence: an AI concierge, climate, lighting, security, energy and routines in one calm interface.",
+    highlights: [
+      "AI concierge that turns requests into actions",
+      "Climate, lighting, security and energy in one app",
+      "Every security-relevant action asks for confirmation",
+    ],
+    overview:
+      "AUREL is a control app for a single high-end residence. Owners speak or write as they would to a house manager, and the concierge coordinates lighting, climate, music and security. It runs in demo mode: the residence, Villa Serrana, is simulated in the browser and no real device is connected.",
+    features: [
+      { title: "AI concierge", text: "Requests such as “Prepare the house for the evening” become device actions with a clear summary. The demo uses an on-device rule-based planner; a Claude-backed agent is wired up but has not been run against a live project.", inPreview: true },
+      { title: "Climate control", text: "Room-by-room targets, heating and cooling state, and modes for the whole residence.", inPreview: true },
+      { title: "Lighting scenes", text: "Eight scenes for the whole house, plus dimming and colour temperature per fitting.", inPreview: true },
+      { title: "Security with confirmation", text: "Alarm, locks and cameras. Unlocking, disarming and switching cameras off always ask first; routines can never do them.", inPreview: true },
+      { title: "Energy & environment", text: "Consumption, solar production, cost and air quality, room by room. Figures are sample data.", inPreview: true },
+      { title: "Real device integrations", text: "A driver interface for systems such as Matter, KNX, Lutron, Hue and Sonos. No real hardware is connected yet.", inPreview: false },
+    ],
+    screens: [
+      { src: "/products/aurel-concierge-chat.webp", alt: "AUREL concierge after the request “Prepare the house for the evening”, listing the lighting, climate, lock and mode changes it made", caption: "Concierge request and the actions it ran" },
+      { src: "/products/aurel-lighting.webp", alt: "AUREL lighting with eight scenes, the Evening scene active, and per-fitting dimmers", caption: "Lighting scenes and fittings" },
+      { src: "/products/aurel-security.webp", alt: "AUREL security with alarm mode and door locks, each with an unlock action", caption: "Alarm and locks" },
+      { src: "/products/aurel-energy.webp", alt: "AUREL energy with current use, solar production, daily total, cost and an hourly chart", caption: "Energy use, hour by hour" },
+    ],
+    useCases: [
+      { title: "Private residences & villas", text: "One calm app for every system in the house, instead of a drawer of vendor apps." },
+      { title: "Home automation integrators", text: "A branded control layer on top of the systems they already install." },
+      { title: "Premium developments", text: "A signature resident experience for high-end residential projects." },
+    ],
+    value: [
+      { title: "Calm control", text: "The house is run in plain language; the interface stays quiet until it is needed." },
+      { title: "Safe by design", text: "Every action passes one gate, and security changes always need a human yes." },
+      { title: "Vendor-independent", text: "Devices sit behind one driver interface, so systems can change without changing the app." },
+    ],
+    roadmap: [
+      "Drivers for real systems (Matter, KNX, Lutron, Sonos)",
+      "Live AI concierge with cloud sync",
+      "Native mobile app",
+      "Multiple residences and family roles",
+      "Tariff-aware energy optimisation",
+    ],
+  },
 ];
+
+/** Products with an interactive preview in src/components/demos. AUREL is a separate demo app, shown through video and screenshots. */
+export const hasDemo = (slug: ProductSlug) => slug !== "aurel";
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

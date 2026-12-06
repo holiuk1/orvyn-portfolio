@@ -1,4 +1,4 @@
-import { products } from "@/content/products";
+import { hasDemo, products } from "@/content/products";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductShowcase } from "./ProductShowcase";
 
@@ -14,9 +14,9 @@ export function Products() {
               Complex ideas. <span className="muted">Clear experiences.</span>
             </>
           }
-          intro="Try the same three concepts yourself: click through views, filters and actions. All data is illustrative sample data."
+          intro="Try three of them yourself: click through views, filters and actions. All data is illustrative sample data."
         />
-        <ProductShowcase products={products} />
+        <ProductShowcase products={products.filter((p) => hasDemo(p.slug))} />
       </div>
     </section>
   );
