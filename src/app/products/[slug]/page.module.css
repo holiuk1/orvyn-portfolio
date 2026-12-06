@@ -1,0 +1,242 @@
+.hero {
+  padding-block: var(--space-7) var(--space-8);
+}
+.crumbs {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  margin-bottom: var(--space-7);
+}
+.crumbs a:hover {
+  color: var(--accent);
+}
+.crumbs [aria-current] {
+  color: var(--text);
+  font-weight: 600;
+}
+.title {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  margin-top: var(--space-4);
+}
+.tagline {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-mute);
+  margin-top: var(--space-3);
+}
+.lead {
+  max-width: 46rem;
+  margin-top: var(--space-5);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-6);
+}
+.note {
+  margin-top: var(--space-6);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.preview {
+  padding-bottom: var(--section-y);
+}
+.disclaimer {
+  margin-top: var(--space-4);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.h2 {
+  font-size: var(--fs-xl);
+  letter-spacing: -0.03em;
+  margin: var(--space-4) 0 var(--space-6);
+}
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+.features li {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+.features h3,
+.list h3 {
+  font-size: var(--fs-md);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-2);
+}
+.features p,
+.list p {
+  color: var(--text-2);
+  line-height: 1.7;
+}
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.list li {
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--border);
+}
+.roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.roadmap li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+.roadmap svg {
+  color: var(--accent);
+  flex: none;
+}
+.cta {
+  background: var(--dark);
+  color: #fff;
+  padding-block: var(--space-8) var(--space-6);
+}
+.ctaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+.ctaInner h2 {
+  font-size: var(--fs-xl);
+  letter-spacing: -0.03em;
+}
+.ctaInner p {
+  margin-top: var(--space-2);
+  color: #c3ccd8;
+}
+.others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid #2f3a4c;
+  font-size: var(--fs-sm);
+  color: #b4bfcd;
+}
+.others a {
+  color: #fff;
+}
+.others a:hover {
+  color: #a9c2ff;
+}
+@media (max-width: 900px) {
+  .features {
+    grid-template-columns: 1fr 1fr;
+  }
+  .twoCol {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+}
+@media (max-width: 560px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+.overview {
+  max-width: 46rem;
+  margin-top: var(--space-4);
+  color: var(--text-2);
+}
+.video {
+  padding-bottom: var(--space-8);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: calc(-1 * var(--space-3)) 0 var(--space-6);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.tag[data-preview] {
+  border-color: transparent;
+  background: var(--success-soft);
+  color: #13704c; /* --success is too light for 12px text on --success-soft (3.0:1); this is 5.4:1 */
+}
+.features li .tag {
+  margin-bottom: var(--space-3);
+}
+.featureNote {
+  margin-top: var(--space-5);
+  max-width: 46rem;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.screens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+.screens figure {
+  margin: 0;
+}
+.screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.screens figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+@media (max-width: 760px) {
+  .screens {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,143 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.svg {
+  width: 100%;
+  height: auto;
+}
+.ring {
+  fill: none;
+  stroke: #e3e7ee;
+  stroke-width: 1;
+}
+.ringFaint {
+  stroke-dasharray: 2 6;
+}
+.link {
+  fill: none;
+  stroke: #d9dfe8;
+  stroke-width: 1.4;
+}
+.flow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 18 320;
+  opacity: 0.75;
+  animation: flow 5.4s linear infinite;
+}
+.node {
+  fill: #fff;
+  stroke: #e3e7ee;
+}
+.nodeDot {
+  fill: var(--accent);
+}
+.nodeText {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  fill: #2a3242;
+}
+.card {
+  position: absolute;
+  display: grid;
+  gap: 6px;
+  min-width: 190px;
+  padding: 14px 16px;
+  background: rgb(255 255 255 / 0.96);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: var(--fs-sm);
+  animation: float 7s ease-in-out infinite;
+}
+.card strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.cardTop {
+  top: 2%;
+  right: -2%;
+}
+.cardBottom {
+  bottom: 4%;
+  left: -2%;
+  animation-delay: -3.5s;
+}
+.cardLabel {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.cardMeta {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.steps {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.steps li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+}
+.steps li[data-done="true"] {
+  color: var(--text);
+}
+.steps li[data-done="true"]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+@keyframes flow {
+  from {
+    stroke-dashoffset: 338;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 1000px) {
+  .wrap {
+    max-width: 520px;
+  }
+}
+@media (max-width: 520px) {
+  .card {
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: var(--fs-xs);
+  }
+  .cardTop {
+    right: 0;
+  }
+  .cardBottom {
+    left: 0;
+  }
+}

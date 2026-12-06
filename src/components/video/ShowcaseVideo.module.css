@@ -1,0 +1,155 @@
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  isolation: isolate;
+}
+.frame[data-large] {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* The whole surface opens the lightbox. */
+.open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: var(--space-4);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.watch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgb(15 17 21 / 0.72);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+}
+.open:hover .watch,
+.open:focus-visible .watch {
+  opacity: 1;
+  transform: none;
+}
+.open:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+/* Touch screens have no hover: keep the hint visible. */
+@media (hover: none) {
+  .watch {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.toggle {
+  position: absolute;
+  z-index: 2;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease);
+}
+.toggle:hover {
+  transform: scale(1.06);
+}
+.toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Lightbox */
+.dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-5);
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.dialog:not([open]) {
+  display: none;
+}
+.dialog::backdrop {
+  background: rgb(10 12 16 / 0.86);
+  backdrop-filter: blur(6px);
+}
+.panel {
+  position: relative;
+  width: min(100%, 1280px, calc((100dvh - 9rem) * 16 / 9));
+}
+.panel .video {
+  border-radius: var(--radius-md);
+  background: #000;
+}
+.close {
+  position: absolute;
+  top: -3.25rem;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+.close:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+.close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.caption {
+  margin-top: var(--space-3);
+  color: rgb(255 255 255 / 0.7);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watch,
+  .toggle {
+    transition: none;
+  }
+}

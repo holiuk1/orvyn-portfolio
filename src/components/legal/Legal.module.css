@@ -1,0 +1,56 @@
+.page {
+  max-width: 820px;
+  padding-block: var(--space-7) var(--section-y);
+}
+.page h1 {
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.04em;
+  margin: var(--space-4) 0 var(--space-4);
+}
+.intro {
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+.draft {
+  margin-bottom: var(--space-7);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid #f0d9a8;
+  border-radius: var(--radius-md);
+  background: var(--warning-soft);
+  color: #6b4610;
+  font-size: var(--fs-sm);
+}
+.draft code {
+  font-size: 0.9em;
+}
+.placeholder {
+  background: #fff1c7;
+  color: #6b4610;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.body {
+  margin-top: var(--space-7);
+  line-height: 1.75;
+  color: #2b313c;
+}
+.body h2 {
+  font-size: var(--fs-lg);
+  letter-spacing: -0.02em;
+  margin: var(--space-7) 0 var(--space-3);
+}
+.body h3 {
+  font-size: var(--fs-md);
+  margin: var(--space-5) 0 var(--space-2);
+}
+.body p + p,
+.body ul {
+  margin-top: var(--space-3);
+}
+.body ul {
+  padding-left: 1.25rem;
+}
+.body address {
+  font-style: normal;
+}

@@ -1,0 +1,49 @@
+.hero {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(4rem, 3rem + 4vw, 7rem);
+  overflow: hidden;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: var(--space-7);
+}
+.title {
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  margin-top: var(--space-5);
+  font-size: clamp(2.6rem, 1.2rem + 4.4vw, 4.4rem);
+}
+.lead {
+  margin-top: var(--space-5);
+  max-width: 34rem;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-6);
+  margin-top: var(--space-6);
+}
+.availability {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-7);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.sep {
+  color: var(--border-strong);
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .br {
+    display: none;
+  }
+}

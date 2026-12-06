@@ -1,0 +1,30 @@
+.logo {
+  --logo-fg: #fff;
+  --logo-accent: #6f9bff;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dark);
+}
+.mark {
+  display: inline-flex;
+  transition: transform var(--t-base) var(--ease);
+}
+.logo:hover .mark {
+  transform: rotate(-8deg);
+}
+.word {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+.inverted {
+  --logo-fg: var(--dark);
+  --logo-accent: var(--accent);
+  color: #fff;
+}
+.inverted .word {
+  color: #fff;
+}

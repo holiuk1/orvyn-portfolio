@@ -1,0 +1,113 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(248 249 251 / 0.82);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-base) ease, background-color var(--t-base) ease;
+}
+.scrolled {
+  border-bottom-color: var(--border);
+  background: rgb(248 249 251 / 0.92);
+}
+.inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.nav {
+  margin-left: auto;
+}
+.nav ul {
+  display: flex;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav a {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-2);
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
+}
+.nav a:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.cta {
+  flex: none;
+}
+.toggle {
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  align-items: center;
+  justify-content: center;
+}
+.mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav,
+  .cta {
+    display: none;
+  }
+  .toggle {
+    display: inline-flex;
+  }
+  .mobile {
+    display: block;
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    z-index: 49;
+    background: var(--bg);
+    padding: var(--space-5) var(--gutter) var(--space-7);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: menuIn var(--t-base) var(--ease);
+  }
+  .mobile[hidden] {
+    display: none;
+  }
+  .mobile ul {
+    list-style: none;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+  }
+  .mobile li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .mobile li a svg {
+    color: var(--text-3);
+  }
+  .mobile :global(.btn) {
+    width: 100%;
+  }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
