@@ -94,6 +94,12 @@ const paths = {
     </>
   ),
   bell: <path d="M6.5 16V11a5.5 5.5 0 0 1 11 0v5l1.5 2H5zM10 20.5h4" />,
+  home: <path d="M4 11 12 4.5l8 6.5M6.5 9.5V19.5h11V9.5M10 19.5v-5h4v5" />,
+  chat: <path d="M5 5.5h14v10H10l-4 3.5v-3.5H5z" />,
+  thermometer: <path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a3.5 3.5 0 1 1-4 0zM12 9v7" />,
+  bulb: <path d="M9 17.5h6M10 20.5h4M8.5 14c-1.6-1.2-2.5-3-2.5-5a6 6 0 0 1 12 0c0 2-.9 3.8-2.5 5l-.5 1.5h-6z" />,
+  shield: <path d="M12 3.5 19 6v5.5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6zM9 12l2 2 4-4" />,
+  bolt: <path d="M13 3.5 6 13.5h5.5l-1 7 7-10H12z" />,
 } as const;
 
 export type IconName = keyof typeof paths;

@@ -234,8 +234,6 @@ export const products: Product[] = [
   },
 ];
 
-/** Products with an interactive preview in src/components/demos. AUREL is a separate demo app, shown through video and screenshots. */
-export const hasDemo = (slug: ProductSlug) => slug !== "aurel";
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
